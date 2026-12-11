@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 240" role="img" aria-labelledby="station-title station-description">
+  <title id="station-title">Signal station</title>
+  <desc id="station-description">A courier travels between the inbox and archive before returning to the inbox.</desc>
+  <style>
+    .station-courier { animation: station-travel 24s ease-in-out infinite; }
+    .station-inbox { animation: station-inbox-light 24s step-end infinite; }
+    .station-archive { animation: station-archive-light 24s step-end infinite; }
+
+    @keyframes station-travel {
+      0%, 25%, 75%, 100% { transform: translateX(0); }
+      33.333%, 66.667% { transform: translateX(364px); }
+    }
+
+    @keyframes station-inbox-light {
+      0%, 75%, 100% { opacity: 1; }
+      25% { opacity: .28; }
+    }
+
+    @keyframes station-archive-light {
+      0%, 66.667%, 100% { opacity: .28; }
+      33.333% { opacity: 1; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .station-courier, .station-inbox, .station-archive { animation: none; }
+    }
+  </style>
+  <rect width="640" height="240" rx="20" fill="#11182f"/>
+  <text x="40" y="54" fill="#f6f0de" font-family="system-ui, sans-serif" font-size="28" font-weight="700">Signal station</text>
+  <path d="M 138 133 H 502" stroke="#435477" stroke-width="2" stroke-dasharray="4 6"/>
+  <g fill="#abc0ed" text-anchor="middle" font-family="system-ui, sans-serif" font-size="18">
+    <text x="138" y="188">Inbox</text>
+    <text x="502" y="188">Archive</text>
+  </g>
+  <circle class="station-inbox" cx="138" cy="160" r="4" fill="#69e3ab"/>
+  <circle class="station-archive" cx="502" cy="160" r="4" fill="#69e3ab" opacity=".28"/>
+  <g transform="translate(138 133)">
+    <g class="station-courier" shape-rendering="crispEdges">
+      <path d="M -12 -10 H 8 V -6 H 12 V 6 H 8 V 10 H -12 Z" fill="#facb62"/>
+      <path d="M -5 -4 H 6 V 3 H -5 Z" fill="#34446b"/>
+      <path d="M -2 -2 H 3 V 1 H -2 Z" fill="#91e8e1"/>
+    </g>
+  </g>
+</svg>

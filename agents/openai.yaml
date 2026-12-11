@@ -1,0 +1,14 @@
+interface:
+  display_name: Generate SVG
+  short_description: Create static and animated SVG graphics
+  default_prompt: Use $generate-svg to create a standalone animated SVG for my GitHub
+    README.
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true
